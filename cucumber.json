@@ -1,0 +1,11 @@
+{
+  "default": {
+    "requireModule": ["ts-node/register"],
+    "require": ["tests/support/**/*.ts", "tests/steps/**/*.ts"],
+    "paths": ["tests/features/**/*.feature"],
+    "format": ["pretty", "html:reports/cucumber-report.html"]
+  },
+  "headed": {
+    "worldParameters": { "headed": true }
+  }
+}

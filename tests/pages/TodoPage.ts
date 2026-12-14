@@ -51,6 +51,10 @@ export class TodoPage {
     await tache.locator('.destroy').click(); // pas de nom accessible
   }
 
+  async completerToutes() {
+    await this.page.getByLabel('Mark all as complete').check();
+  }
+
   async recharger() {
     await this.page.reload();
   }
@@ -90,6 +94,14 @@ export class TodoPage {
 
   async verifierTacheActive(nom: string) {
     await expect(this.tache(nom).getByLabel('Toggle Todo')).not.toBeChecked();
+  }
+
+  async verifierBoutonSuppressionVisible() {
+    await expect(this.boutonClearCompleted).toBeVisible();
+  }
+
+  async verifierBoutonSuppressionMasque() {
+    await expect(this.boutonClearCompleted).toBeHidden();
   }
 
   async verifierCompteur(valeur: string) {
