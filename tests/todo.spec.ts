@@ -19,7 +19,7 @@ test.describe('TodoMVC', () => {
 
     // Oracle : la tâche complétée reste visible et il reste 2 tâches à faire
     await expect(tacheTests).toBeVisible();
-    await expect(page.getByTestId('todo-count')).toHaveText('3 items left');
+    await expect(page.getByTestId('todo-count')).toHaveText('2 items left');
 
     await page.getByRole('button', { name: 'Clear completed' }).click();
 
