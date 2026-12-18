@@ -1,9 +1,10 @@
 import { Before, After, AfterAll, Status, setDefaultTimeout } from '@cucumber/cucumber';
-import { chromium, Browser, BrowserContext, Page } from '@playwright/test';
-import { TodoPage } from '../pages/TodoPage';
+import { chromium, selectors, Browser, BrowserContext, Page } from '@playwright/test';
+import { BASE_URL } from './config';
+import { LoginPage } from '../pages/LoginPage';
 
-// Même URL que baseURL dans playwright.config.ts
-const BASE_URL = process.env.BASE_URL ?? 'https://demo.playwright.dev/todomvc/';
+// SauceDemo marque ses éléments avec data-test : getByTestId() lit cet attribut.
+selectors.setTestIdAttribute('data-test');
 
 // Cucumber coupe une étape après 5 s par défaut : trop court pour un navigateur.
 setDefaultTimeout(30_000);
@@ -11,7 +12,9 @@ setDefaultTimeout(30_000);
 let browser: Browser | undefined;
 let context: BrowserContext;
 export let page: Page;
-export let todoPage: TodoPage; // utilisé par les étapes
+
+// Page Objects : recréés pour chaque scénario, puis importés par les steps.
+export let loginPage: LoginPage;
 
 Before(async function () {
   if (!browser) {
@@ -21,7 +24,10 @@ Before(async function () {
   context = await browser.newContext({ baseURL: BASE_URL });
   await context.tracing.start({ screenshots: true, snapshots: true });
   page = await context.newPage();
-  todoPage = new TodoPage(page);
+
+  loginPage = new LoginPage(page);
+
+  await loginPage.ouvrir();
 });
 
 After(async function ({ pickle, result }) {

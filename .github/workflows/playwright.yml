@@ -1,16 +1,17 @@
 name: Tests E2E
 
 on:
-  push:
-    branches: [ main, master ]
+  push:                     # chaque push, sur toutes les branches
   pull_request:
-    branches: [ main, master ]
+    branches: [ main ]      # chaque Pull Request vers main
   workflow_dispatch:        # bouton "Run workflow" dans l'onglet Actions
 
 jobs:
-  test:
-    timeout-minutes: 60
+  cucumber:
+    timeout-minutes: 20
     runs-on: ubuntu-latest
+    env:
+      SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}   # secret du dépôt, jamais dans le code
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -21,23 +22,18 @@ jobs:
       - name: Installer les dépendances
         run: npm ci
 
-      - name: Installer les navigateurs Playwright
-        run: npx playwright install --with-deps
-
-      - name: Tests Playwright
-        run: npx playwright test
+      - name: Installer Chromium (seul navigateur lancé par les hooks)
+        run: npx playwright install --with-deps chromium
 
       - name: Scénarios Cucumber
-        if: ${{ !cancelled() }}    # s'exécute même si l'étape précédente a échoué
         run: npx cucumber-js
 
       - name: Publier les rapports
         uses: actions/upload-artifact@v6
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() }}    # même si des scénarios ont échoué
         with:
-          name: rapports-tests
+          name: rapports-cucumber
           path: |
-            playwright-report/
             reports/
             test-results/
           retention-days: 30

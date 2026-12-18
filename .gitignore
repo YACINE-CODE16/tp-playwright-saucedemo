@@ -7,3 +7,6 @@ node_modules/
 /playwright/.cache/
 /playwright/.auth/
 reports/
+
+# Variables locales (mot de passe) : jamais dans le dépôt
+.env
