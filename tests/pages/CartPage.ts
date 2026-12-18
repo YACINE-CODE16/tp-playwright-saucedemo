@@ -2,7 +2,6 @@ import { Page, Locator, expect } from '@playwright/test';
 
 export type LignePanier = { produit: string; prix: string };
 
-// Page du panier (/cart.html).
 export class CartPage {
   readonly page: Page;
   readonly titrePage: Locator;
@@ -28,8 +27,6 @@ export class CartPage {
     });
   }
 
-  // ---------- Actions ----------
-
   async retirer(nom: string) {
     await this.article(nom).getByRole('button', { name: 'Remove', exact: true }).click();
   }
@@ -38,20 +35,15 @@ export class CartPage {
     await this.boutonContinuerAchats.click();
   }
 
-  // Parcours 2 : passe à l'étape 1 de la commande
   async commander() {
     await this.boutonCommander.click();
   }
 
-  // ---------- Vérifications ----------
-
-  // Le titre est vérifié d'abord : l'adresse change avant que la page soit redessinée.
   async verifierPageAffichee() {
     await expect(this.page).toHaveURL(/\/cart\.html$/);
     await expect(this.titrePage).toHaveText('Your Cart');
   }
 
-  // Contenu exact et dans l'ordre : ni article manquant, ni article en trop, ni mauvais prix.
   async verifierContenu(attendu: LignePanier[]) {
     await this.verifierPageAffichee();
     await expect(this.nomsArticles).toHaveText(attendu.map((ligne) => ligne.produit));

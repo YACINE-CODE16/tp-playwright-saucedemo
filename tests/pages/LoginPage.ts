@@ -18,8 +18,6 @@ export class LoginPage {
     this.titrePage = page.getByTestId('title');
   }
 
-  // ---------- Actions ----------
-
   async ouvrir() {
     await this.page.goto('/');
   }
@@ -30,15 +28,11 @@ export class LoginPage {
     await this.boutonConnexion.click();
   }
 
-  // ---------- Vérifications ----------
-
-  // Connexion réussie : on arrive sur le catalogue
   async verifierConnexionReussie() {
     await expect(this.page).toHaveURL(/\/inventory\.html$/);
     await expect(this.titrePage).toHaveText('Products');
   }
 
-  // Texte exact : prouve la raison du refus, pas seulement qu'une erreur s'affiche
   async verifierMessageErreur(message: string) {
     await expect(this.messageErreur).toHaveText(message);
   }

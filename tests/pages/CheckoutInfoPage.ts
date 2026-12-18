@@ -1,6 +1,5 @@
 import { Page, Locator, expect } from '@playwright/test';
 
-// Étape 1 de la commande (/checkout-step-one.html) : informations de livraison.
 export class CheckoutInfoPage {
   readonly page: Page;
   readonly titrePage: Locator;
@@ -22,9 +21,6 @@ export class CheckoutInfoPage {
     this.messageErreur = page.getByTestId('error');
   }
 
-  // ---------- Actions ----------
-
-  // Un champ laissé vide ("") permet de tester les cas négatifs.
   async renseignerInformations(prenom: string, nom: string, codePostal: string) {
     await this.champPrenom.fill(prenom);
     await this.champNom.fill(nom);
@@ -39,15 +35,11 @@ export class CheckoutInfoPage {
     await this.boutonAnnuler.click();
   }
 
-  // ---------- Vérifications ----------
-
-  // Le titre est vérifié après l'adresse : l'adresse change avant que la page soit redessinée.
   async verifierPageAffichee() {
     await expect(this.page).toHaveURL(/\/checkout-step-one\.html$/);
     await expect(this.titrePage).toHaveText('Checkout: Your Information');
   }
 
-  // Texte exact : prouve quel champ obligatoire manque, pas seulement qu'une erreur s'affiche.
   async verifierMessageErreur(message: string) {
     await expect(this.messageErreur).toHaveText(message);
   }
