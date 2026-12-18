@@ -16,7 +16,12 @@ Chaque Pull Request est relue par l'autre membre du binôme.
 - Difficultés : SauceDemo marque ses éléments avec `data-test` alors que `getByTestId` lit `data-testid` par défaut ; réglé avec `selectors.setTestIdAttribute('data-test')` dans les hooks. Le mot de passe ne doit pas être dans le dépôt : fichier `.env` ignoré par Git en local et secret GitHub en CI.
 
 ### Parcours 1 : constituer son panier
-- À compléter avec le parcours.
+- Ce que j'ai fait : brouillon codegen (`codegen/parcours-1-panier.spec.ts`), Page Objects `InventoryPage` et `CartPage`, puis `panier.feature` (7 scénarios dont un Scenario Outline) et ses steps. Les phrases utiles au parcours 2 (ajouter un produit, ouvrir le panier, badge, contenu du panier) sont dans `common.steps.ts`.
+- Difficultés : le codegen visait les boutons par leur identifiant technique (`add-to-cart-sauce-labs-backpack`) et les lignes du panier par leur position (`.first()`) ; les Page Objects retrouvent un produit par son nom affiché. Sur la fiche produit, trois éléments ont le rôle « button » : il faut viser le bouton par son libellé. Après un clic, l'adresse change avant que la page soit redessinée : les vérifications utilisent les assertions `expect` qui attendent, jamais `waitForTimeout`.
+- Vérification : j'ai faussé trois résultats attendus (badge, libellé du bouton, prix) et les trois scénarios concernés ont échoué avec un message clair.
+
+### Usage de l'IA
+- Un assistant IA a servi à proposer une première version du code, des scénarios et des documents, et à préparer les explications. J'ai relu, exécuté et vérifié chaque fichier, et je sais expliquer chaque choix.
 
 ## Maïsam
 
