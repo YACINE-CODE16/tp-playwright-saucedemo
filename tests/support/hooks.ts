@@ -8,17 +8,14 @@ import { CheckoutInfoPage } from '../pages/CheckoutInfoPage';
 import { CheckoutOverviewPage } from '../pages/CheckoutOverviewPage';
 import { CheckoutCompletePage } from '../pages/CheckoutCompletePage';
 
-// SauceDemo marque ses éléments avec data-test : getByTestId() lit cet attribut.
 selectors.setTestIdAttribute('data-test');
 
-// Cucumber coupe une étape après 5 s par défaut : trop court pour un navigateur.
 setDefaultTimeout(30_000);
 
 let browser: Browser | undefined;
 let context: BrowserContext;
 export let page: Page;
 
-// Page Objects : recréés pour chaque scénario, puis importés par les steps.
 export let loginPage: LoginPage;
 export let inventoryPage: InventoryPage;
 export let cartPage: CartPage;
@@ -28,7 +25,7 @@ export let checkoutCompletePage: CheckoutCompletePage;
 
 Before(async function () {
   if (!browser) {
-    const headed = Boolean(this.parameters.headed); // profil "headed"
+    const headed = Boolean(this.parameters.headed);
     browser = await chromium.launch({ headless: !headed, slowMo: headed ? 300 : 0 });
   }
   context = await browser.newContext({ baseURL: BASE_URL });

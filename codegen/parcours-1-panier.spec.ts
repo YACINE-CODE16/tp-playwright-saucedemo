@@ -1,8 +1,3 @@
-// Brouillon du parcours 1 « Constituer son panier », au format produit par :
-//   npx playwright codegen https://www.saucedemo.com/
-// Code brut gardé tel quel, sauf le mot de passe : codegen l'écrit en clair,
-// il est remplacé par process.env.SAUCE_PASSWORD (aucun mot de passe dans le dépôt).
-// Hors de tests/ : la CI ne l'exécute pas. Version propre : tests/pages/ et tests/features/panier.feature.
 import { test, expect } from '@playwright/test';
 
 test('test', async ({ page }) => {

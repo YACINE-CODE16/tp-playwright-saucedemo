@@ -1,6 +1,5 @@
 import { Page, Locator, expect } from '@playwright/test';
 
-// Étape 2 de la commande (/checkout-step-two.html) : récapitulatif et montants.
 export class CheckoutOverviewPage {
   readonly page: Page;
   readonly titrePage: Locator;
@@ -18,20 +17,15 @@ export class CheckoutOverviewPage {
     this.boutonTerminer = page.getByTestId('finish');
   }
 
-  // ---------- Actions ----------
-
   async terminer() {
     await this.boutonTerminer.click();
   }
-
-  // ---------- Vérifications ----------
 
   async verifierPageAffichee() {
     await expect(this.page).toHaveURL(/\/checkout-step-two\.html$/);
     await expect(this.titrePage).toHaveText('Checkout: Overview');
   }
 
-  // Textes exacts, libellé compris : un centime d'écart fait échouer le test.
   async verifierMontants(sousTotal: string, taxe: string, total: string) {
     await this.verifierPageAffichee();
     await expect(this.sousTotal).toHaveText(sousTotal);

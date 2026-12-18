@@ -1,10 +1,7 @@
-// Phrases communes à tous les parcours : chaque phrase n'est définie qu'une fois.
 import { Given, When, Then, DataTable } from '@cucumber/cucumber';
 import { loginPage, inventoryPage, cartPage } from '../support/hooks';
 import { motDePasse } from '../support/config';
 import { LignePanier } from '../pages/CartPage';
-
-// ---------- Connexion (socle commun, prérequis de tous les parcours) ----------
 
 Given('je suis connecté en tant que {string}', async (utilisateur: string) => {
   await loginPage.seConnecter(utilisateur, motDePasse());
@@ -34,8 +31,6 @@ Then('je dois rester sur la page de connexion', async () => {
   await loginPage.verifierToujoursSurConnexion();
 });
 
-// ---------- Panier (parcours 1, réutilisé par le parcours 2) ----------
-
 When("j'ajoute le produit {string} au panier", async (produit: string) => {
   await inventoryPage.ajouterAuPanier(produit);
 });
@@ -52,7 +47,6 @@ Then('le badge du panier ne doit pas être affiché', async () => {
   await inventoryPage.verifierBadgeAbsent();
 });
 
-// Tableau avec en-tête | produit | prix |
 Then('le panier doit contenir :', async (table: DataTable) => {
   await cartPage.verifierContenu(table.hashes() as LignePanier[]);
 });

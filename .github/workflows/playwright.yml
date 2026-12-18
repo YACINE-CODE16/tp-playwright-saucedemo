@@ -1,23 +1,23 @@
 name: Tests E2E
 
 on:
-  push:                     # chaque push, sur toutes les branches
+  push:
   pull_request:
-    branches: [ main ]      # chaque Pull Request vers main
-  workflow_dispatch:        # bouton "Run workflow" dans l'onglet Actions
+    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   cucumber:
     timeout-minutes: 20
     runs-on: ubuntu-latest
     env:
-      SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}   # secret du dépôt, jamais dans le code
+      SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
           node-version: lts/*
-          cache: npm        # cache du téléchargement npm (~/.npm)
+          cache: npm
 
       - name: Installer les dépendances
         run: npm ci
@@ -30,7 +30,7 @@ jobs:
 
       - name: Publier les rapports
         uses: actions/upload-artifact@v6
-        if: ${{ !cancelled() }}    # même si des scénarios ont échoué
+        if: ${{ !cancelled() }}
         with:
           name: rapports-cucumber
           path: |

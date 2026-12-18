@@ -1,9 +1,5 @@
-// Phrases propres au parcours 2 (passer commande).
-// Les phrases réutilisées (connexion, ajout au panier, badge, contenu du panier) sont dans common.steps.ts.
 import { When, Then } from '@cucumber/cucumber';
 import { cartPage, checkoutInfoPage, checkoutOverviewPage, checkoutCompletePage } from '../support/hooks';
-
-// ---------- When ----------
 
 When('je passe commande', async () => {
   await cartPage.commander();
@@ -28,8 +24,6 @@ When("j'annule la saisie de mes informations", async () => {
 When('je termine la commande', async () => {
   await checkoutOverviewPage.terminer();
 });
-
-// ---------- Then ----------
 
 Then(
   'le récapitulatif doit afficher {string}, {string} et {string}',

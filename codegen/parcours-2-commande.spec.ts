@@ -1,8 +1,3 @@
-// Brouillon brut du parcours 2 « Passer commande », enregistré avec :
-//   npx playwright codegen https://www.saucedemo.com/
-// Code gardé tel quel, sauf le mot de passe : codegen l'écrit en clair,
-// il est remplacé par process.env.SAUCE_PASSWORD (aucun mot de passe dans le dépôt).
-// Hors de tests/ : la CI ne l'exécute pas. Version propre : tests/pages/ et tests/features/commande.feature.
 import { test, expect } from '@playwright/test';
 
 test('test', async ({ page }) => {
