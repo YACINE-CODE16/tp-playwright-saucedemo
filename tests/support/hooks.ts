@@ -4,6 +4,9 @@ import { BASE_URL } from './config';
 import { LoginPage } from '../pages/LoginPage';
 import { InventoryPage } from '../pages/InventoryPage';
 import { CartPage } from '../pages/CartPage';
+import { CheckoutInfoPage } from '../pages/CheckoutInfoPage';
+import { CheckoutOverviewPage } from '../pages/CheckoutOverviewPage';
+import { CheckoutCompletePage } from '../pages/CheckoutCompletePage';
 
 // SauceDemo marque ses éléments avec data-test : getByTestId() lit cet attribut.
 selectors.setTestIdAttribute('data-test');
@@ -19,6 +22,9 @@ export let page: Page;
 export let loginPage: LoginPage;
 export let inventoryPage: InventoryPage;
 export let cartPage: CartPage;
+export let checkoutInfoPage: CheckoutInfoPage;
+export let checkoutOverviewPage: CheckoutOverviewPage;
+export let checkoutCompletePage: CheckoutCompletePage;
 
 Before(async function () {
   if (!browser) {
@@ -32,6 +38,9 @@ Before(async function () {
   loginPage = new LoginPage(page);
   inventoryPage = new InventoryPage(page);
   cartPage = new CartPage(page);
+  checkoutInfoPage = new CheckoutInfoPage(page);
+  checkoutOverviewPage = new CheckoutOverviewPage(page);
+  checkoutCompletePage = new CheckoutCompletePage(page);
 
   await loginPage.ouvrir();
 });
