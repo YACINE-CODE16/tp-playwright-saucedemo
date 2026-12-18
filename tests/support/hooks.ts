@@ -2,6 +2,8 @@ import { Before, After, AfterAll, Status, setDefaultTimeout } from '@cucumber/cu
 import { chromium, selectors, Browser, BrowserContext, Page } from '@playwright/test';
 import { BASE_URL } from './config';
 import { LoginPage } from '../pages/LoginPage';
+import { InventoryPage } from '../pages/InventoryPage';
+import { CartPage } from '../pages/CartPage';
 
 // SauceDemo marque ses éléments avec data-test : getByTestId() lit cet attribut.
 selectors.setTestIdAttribute('data-test');
@@ -15,6 +17,8 @@ export let page: Page;
 
 // Page Objects : recréés pour chaque scénario, puis importés par les steps.
 export let loginPage: LoginPage;
+export let inventoryPage: InventoryPage;
+export let cartPage: CartPage;
 
 Before(async function () {
   if (!browser) {
@@ -26,6 +30,8 @@ Before(async function () {
   page = await context.newPage();
 
   loginPage = new LoginPage(page);
+  inventoryPage = new InventoryPage(page);
+  cartPage = new CartPage(page);
 
   await loginPage.ouvrir();
 });
