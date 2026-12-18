@@ -5,11 +5,32 @@ Projet de qualité logicielle (ESIEA) : tests de bout en bout de [saucedemo.com]
 - Plan de tests et résultats attendus : [PLAN_TESTS.md](PLAN_TESTS.md)
 - Qui a fait quoi : [JOURNAL.md](JOURNAL.md)
 
+## Équipe
+
+| Membre | Compte GitHub | Travail | Branche | Pull Request |
+|---|---|---|---|---|
+| Yacine ALLAM | YACINE-CODE16 | Socle commun (configuration, hooks, connexion, CI, documents) et parcours 1 : constituer son panier | `feature/parcours-1` | #1, relue par Mayssam |
+| Mayssam TOUINSI | Miyssou | Parcours 2 : passer commande | `feature/parcours-2` | #2, relue par Yacine |
+
+## Ce qui est testé
+
+Site : [saucedemo.com](https://www.saucedemo.com/), boutique de démonstration (aucun achat réel). Comptes : `standard_user` et `locked_out_user`.
+
+| Ensemble | Tag | Scénarios | Cas négatifs |
+|---|---|---|---|
+| Connexion (socle commun, prérequis de tous les parcours) | `@connexion` | 3 | Mot de passe incorrect, compte bloqué |
+| Parcours 1 : constituer son panier | `@parcours-1` | 9 | Panier ouvert sans rien ajouter |
+| Parcours 2 : passer commande | `@parcours-2` | 6 | Prénom, nom ou code postal manquant |
+
+Total : 18 scénarios. Les données et les résultats attendus sont détaillés dans [PLAN_TESTS.md](PLAN_TESTS.md).
+
 ## Installation
 
 Prérequis : Node.js (version LTS) et Git.
 
 ```bash
+git clone https://github.com/YACINE-CODE16/tp-playwright-saucedemo.git
+cd tp-playwright-saucedemo
 npm ci
 npx playwright install chromium
 cp .env.example .env
@@ -28,6 +49,13 @@ Compléter ensuite `SAUCE_PASSWORD` dans `.env` avec le mot de passe affiché su
 | `npx cucumber-js --tags @parcours-2` | Seulement le parcours 2 |
 | `npx playwright codegen https://www.saucedemo.com/` | Enregistre un parcours (brouillon rangé dans `codegen/`) |
 
+Résultat attendu de `npm run test:bdd` :
+
+```
+18 scenarios (18 passed)
+104 steps (104 passed)
+```
+
 Le rapport HTML est écrit dans `reports/cucumber-report.html`. En cas d'échec, une capture est jointe au rapport et une trace est enregistrée dans `test-results/cucumber/` (à ouvrir avec `npx playwright show-trace`).
 
 ## Organisation du code
@@ -38,6 +66,12 @@ tests/
   features/         scénarios Gherkin (.feature), un fichier par parcours
   steps/            step definitions ; phrases partagées dans common.steps.ts
   pages/            Page Objects (sélecteurs + actions + vérifications)
+    LoginPage.ts              connexion
+    InventoryPage.ts          catalogue et en-tête (badge, lien du panier)
+    CartPage.ts               panier
+    CheckoutInfoPage.ts       commande, étape 1 : informations de livraison
+    CheckoutOverviewPage.ts   commande, étape 2 : récapitulatif et montants
+    CheckoutCompletePage.ts   commande, confirmation
   support/          hooks.ts (navigateur, Page Objects) et config.ts (URL, mot de passe)
 ```
 
