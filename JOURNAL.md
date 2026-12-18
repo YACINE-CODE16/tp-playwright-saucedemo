@@ -26,6 +26,7 @@ Chaque Pull Request est relue par l'autre membre du binôme.
 ## Maïsam
 
 ### Parcours 2 : passer commande
-- Ce que j'ai fait : à compléter.
-- Difficultés : à compléter.
-- Usage de l'IA : à compléter.
+- Ce que j'ai fait : brouillon codegen (`codegen/parcours-2-commande.spec.ts`), Page Objects `CheckoutInfoPage`, `CheckoutOverviewPage` et `CheckoutCompletePage` (un par page de la commande), méthode `commander()` ajoutée à `CartPage`, puis `commande.feature` (6 scénarios dont 3 cas négatifs) et ses steps. Les phrases du parcours 1 (connexion, ajout au panier, badge, contenu du panier) sont réutilisées depuis `common.steps.ts`, sans être redéfinies.
+- Difficultés : le codegen contenait beaucoup de bruit (double-clics, CapsLock, clics sur le logo, ouverture du menu) et des sélecteurs fragiles par position (`nth(4)`) ; il n'en reste rien dans les Page Objects. Le codegen vérifiait avec `toContainText` : les Page Objects utilisent `toHaveText` avec le texte exact (« Total: $32.39 »), pour qu'un centime d'écart fasse échouer le test. Après un clic, l'adresse change avant que la page soit redessinée : chaque page est vérifiée par son adresse puis par son titre avec `expect`, jamais avec `waitForTimeout`. Pour les cas négatifs, un champ vide est passé en `""` dans la phrase Gherkin.
+- Vérification : sur une copie du `.feature`, j'ai remplacé « Total: $32.39 » par « Total: $32.40 » ; le scénario a échoué avec `Expected: "Total: $32.40"` et `Received: "Total: $32.39"`, puis j'ai supprimé la copie.
+- Usage de l'IA : un assistant IA m'a aidée à structurer les Page Objects et les scénarios et à préparer les explications ; j'ai relu, exécuté et vérifié chaque fichier, et je sais expliquer chaque choix.

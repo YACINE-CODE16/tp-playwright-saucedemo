@@ -10,6 +10,7 @@ export class CartPage {
   readonly nomsArticles: Locator;
   readonly prixArticles: Locator;
   readonly boutonContinuerAchats: Locator;
+  readonly boutonCommander: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -18,6 +19,7 @@ export class CartPage {
     this.nomsArticles = page.getByTestId('inventory-item-name');
     this.prixArticles = page.getByTestId('inventory-item-price');
     this.boutonContinuerAchats = page.getByTestId('continue-shopping');
+    this.boutonCommander = page.getByTestId('checkout');
   }
 
   private article(nom: string): Locator {
@@ -34,6 +36,11 @@ export class CartPage {
 
   async continuerAchats() {
     await this.boutonContinuerAchats.click();
+  }
+
+  // Parcours 2 : passe à l'étape 1 de la commande
+  async commander() {
+    await this.boutonCommander.click();
   }
 
   // ---------- Vérifications ----------
